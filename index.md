@@ -16,6 +16,11 @@ GitHub Pages 및 마크다운 뷰어에서 바로 열람할 수 있도록 정돈
 ## 📚 목차
 
 ### 1. 작업 일지 (Daily Logs)
+* [2026-12-15: flive.app(플라이브) 아키텍처·최저가 탐색·여행 가이드 역공학 분석](notes/2026-12-15-flive-app-reverse-engineering-architecture.md)
+  * REA 기반 브라우저 시나리오 캡처 및 정적 JS AST 분석(총 5개 번들, 688KB)
+  * HTTP/3·React·Vite·순수 WebGL 3D 지구본 아키텍처 확인
+  * 3단계 최저가 탐색(`/api/hl/board` 캐시 + `/api/hl/fill` 보충 + `/api/hl/check` 실시간 검증) 및 메타서치 딥링크 구조 분석
+  * 여행 가이드(`/api/hl/guide/{id}`) JSON 구조 및 Wikimedia Commons 저작권 표기 확인
 * [2026-10-31: subtitle-to-speech 영화 대본 TTS 섀도잉 및 대용량 배치 슬라이서 구축](notes/2026-10-31-subtitle-to-speech-tts-shadowing-archive.md)
   * IMSDb 원본 각본 기반 노팅힐 12개 메이저 챕터(936개 대사) 전편 수록
   * 80ms 쿼드라틱 감쇄 및 60ms 무음 제로 패딩을 통한 오디오 팝/클릭 노이즈 완전 박멸
