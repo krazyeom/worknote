@@ -16,6 +16,9 @@ GitHub Pages 및 마크다운 뷰어에서 바로 열람할 수 있도록 정돈
 ## 📚 목차
 
 ### 1. 작업 일지 (Daily Logs)
+* [2026-12-19: 홈 서버 HAProxy 통합 관측 스택 분석 및 L7 보안 강화 설계](notes/2026-12-19-home-server-haproxy-observability-and-security.md)
+  * `network-plan-2026-12-18`(PM2 41개 서비스 스냅샷) 및 `service-observability`(HAProxy·Alloy·Loki·Grafana) 구성 분석
+  * Cloudflare 앞단 차단을 보완하는 HAProxy L7 보안 대책(Origin 우회 차단, Stick-Table Rate Limit/Tarpit, 스캔 경로·UA 필터링, 보안 응답 헤더 주입) 설계
 * [2026-12-15: flive.app(플라이브) 아키텍처·최저가 탐색·여행 가이드 역공학 분석](notes/2026-12-15-flive-app-reverse-engineering-architecture.md)
   * REA 기반 브라우저 시나리오 캡처 및 정적 JS AST 분석(총 5개 번들, 688KB)
   * HTTP/3·React·Vite·순수 WebGL 3D 지구본 아키텍처 확인
@@ -79,6 +82,10 @@ GitHub Pages 및 마크다운 뷰어에서 바로 열람할 수 있도록 정돈
   * 16-bit 24kHz Linear PCM 디클릭 신호 처리 및 끝단 제로 패딩
   * 대용량 대본 청크 벌크 호출 및 국소 윈도우 RMS 침묵 탐지 분할 알고리즘
   * 브라우저 WebAudio 하드웨어 버퍼 파쇄음 방어를 위한 단일 Audio 인스턴스 재사용 패턴
+* [문서 08: 홈 서버 HAProxy 통합 관측 파이프라인 및 L7 보안 강화 아키텍처](docs/08-haproxy-observability-and-security-hardening.md)
+  * PM2 41개 서비스 토폴로지 및 HAProxy·Alloy·Loki·Grafana 통합 로그 파이프라인 명세
+  * `CF-Connecting-IP` 신뢰 조건 검증, Stick-Table 기반 Rate Limit·Tarpit, 스캔 경로 및 스캐너 UA 차단 규칙
+  * 보안 응답 헤더 일괄 주입 및 Grafana 차단 사유(`blocked_reason`) 로그 연계 설계
 
 ---
 
