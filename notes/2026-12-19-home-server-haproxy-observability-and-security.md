@@ -61,4 +61,7 @@ tags: [haproxy, cloudflare, grafana, loki, alloy, security, observability]
 ## 5. 검증 및 보안 준수 결과
 
 * **서비스 가동 확인**: `systemctl --user is-active observability-haproxy observability-loki observability-alloy observability-grafana` 실행 결과 4개 서비스 모두 `active` 확인.
+* **HAProxy L7 보안 규칙 실적용 및 동작 검증**:
+  * 기존 설정을 `backups/20261219-084203/`에 백업한 뒤 `config/haproxy.cfg`에 Stick-Table Rate Limit/Tarpit, 스캔 경로·Path Traversal·메서드 차단, 스캐너 UA 차단 및 `timeout http-request 10s` 단축, 보안 응답 헤더 주입, `blocked_reason` JSONL 로깅을 적용하고 `haproxy -c` 문법 검사 및 무중단 `reload`를 완료했다.
+  * 로컬 검증 요청 결과 정상 요청 `200`(보안 헤더 4종 주입 및 `Server`/`X-Powered-By` 제거), `/.env` `403`(`scan_probe`), `/foo%2e%2e/bar` `403`(`path_traversal`), `TRACE /` `405`(`bad_method`), `sqlmap/1.0` `403`(`scanner_ua`) 응답과 `logs/haproxy-access.jsonl`의 유효한 JSON 기록을 확인했다.
 * **보안 제로-리크(Zero-Leak) 검증**: `worknote` 저장소 커밋 대상 문서(`docs/08-...`, `notes/2026-12-19-...`, `index.md`)에서 실제 내부 포트 번호, 사설 LAN IP, 비밀번호, 토큰을 모두 배제하고 플레이스홀더로 치환했다.
